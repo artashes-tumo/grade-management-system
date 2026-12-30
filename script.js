@@ -84,7 +84,7 @@ const finalTone = f => (f >= 7 ? 'green' : f >= 5 ? 'yellow' : 'red');
 
 function validCrit(v) {
   const n = parseInt(v, 10);
-  return Number.isInteger(n) && n >= 0 && n <= 8 ? n : null;
+  return Number.isInteger(n) && n >= 1 && n <= 8 ? n : null;
 }
 
 function rowResult(sem, subject) {
