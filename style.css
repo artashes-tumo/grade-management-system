@@ -140,6 +140,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-primary:hover { filter: brightness(1.08); }
 .btn-ghost { background: var(--surface); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.btn-danger { background: var(--red-bg); color: var(--red-fg); }
+.btn-danger:hover { filter: brightness(1.08); }
 .btn-sm { padding: 7px 14px; font-size: .85rem; }
 
 /* ── Toolbar ──────────────────────────────────── */

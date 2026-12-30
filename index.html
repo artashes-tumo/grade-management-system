@@ -16,13 +16,15 @@
       <!-- ═══════════ HEADER ═══════════ -->
       <header class="top">
         <div class="brand">
-          <div class="brand-mark" aria-hidden="true">7</div>
           <div>
             <h1 class="brand-title">Grade Tracker</h1>
-            <p class="brand-sub">IB MYP · Criteria A–D · <span id="subject-count">0</span> subjects</p>
           </div>
         </div>
         <div class="top-actions">
+          <button id="reset-btn" class="btn btn-ghost" type="button">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v4h4"/><path d="M4.8 8A6.5 6.5 0 1 1 5.5 15"/></svg>
+            Reset
+          </button>
           <button id="setup-btn" class="btn btn-ghost" type="button">
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.433 13.917l1.262-3.155A4 4 0 0 1 7.58 9.42l6.92-6.918a2.121 2.121 0 0 1 3 3l-6.92 6.918c-.383.383-.84.685-1.343.886l-3.154 1.262a.5.5 0 0 1-.65-.65z"/><path d="M3.5 5.75c0-.69.56-1.25 1.25-1.25H10A.75.75 0 0 0 10 3H4.75A2.75 2.75 0 0 0 2 5.75v9.5A2.75 2.75 0 0 0 4.75 18h9.5A2.75 2.75 0 0 0 17 15.25V10a.75.75 0 0 0-1.5 0v5.25c0 .69-.56 1.25-1.25 1.25h-9.5c-.69 0-1.25-.56-1.25-1.25v-9.5z"/></svg>
             My subjects
@@ -70,7 +72,6 @@
       <section class="card" aria-labelledby="grades-title">
         <div class="card-head">
           <h2 id="grades-title" class="card-title">Subjects</h2>
-          <p class="card-sub">Enter each criterion 1–8. Total and final grade fill in automatically.</p>
         </div>
         <div class="table-scroll">
           <table>
@@ -95,7 +96,6 @@
         <section class="card" aria-labelledby="dist-title">
           <div class="card-head">
             <h2 id="dist-title" class="card-title">Distribution</h2>
-            <p class="card-sub">How often each criterion score appears this semester</p>
           </div>
           <div class="dist-bars" id="dist-bars"></div>
         </section>
@@ -103,7 +103,7 @@
         <section class="card" aria-labelledby="scale-title">
           <div class="card-head">
             <h2 id="scale-title" class="card-title">Final grade scale</h2>
-            <p class="card-sub">Total out of 32 → MYP grade 1–7</p>
+
           </div>
           <ol class="scale">
             <li class="s7"><b>7</b><span>28–32</span><em>Excellent</em></li>
@@ -136,6 +136,22 @@
         <div class="setup-foot">
           <button type="button" class="btn btn-ghost" id="setup-back">Back</button>
           <button type="button" class="btn btn-primary" id="setup-next">Next</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="reset-confirm" class="setup" aria-labelledby="reset-title">
+      <form method="dialog">
+        <div class="setup-head">
+          <p class="setup-step reset-step">Reset grade tracker</p>
+          <h2 id="reset-title" class="setup-title">Reset everything?</h2>
+        </div>
+        <div class="setup-body">
+          <p class="setup-hint">This will remove both semesters' grades and subject choices. This cannot be undone.</p>
+        </div>
+        <div class="setup-foot">
+          <button type="button" class="btn btn-ghost" id="reset-cancel">Cancel</button>
+          <button type="button" class="btn btn-danger" id="reset-confirm-btn">Reset everything</button>
         </div>
       </form>
     </dialog>

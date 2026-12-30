@@ -84,7 +84,7 @@ const finalTone = f => (f >= 7 ? 'green' : f >= 5 ? 'yellow' : 'red');
 
 function validCrit(v) {
   const n = parseInt(v, 10);
-  return Number.isInteger(n) && n >= 1 && n <= 8 ? n : null;
+  return Number.isInteger(n) && n >= 0 && n <= 8 ? n : null;
 }
 
 function rowResult(sem, subject) {
@@ -225,6 +225,32 @@ function updateStats() {
 /* ─── Persistence + feedback ────────────────────────────── */
 function persistGrades() {
   return SEMS.every(s => writeJSON(STORAGE_PREFIX + s, grades[s]));
+}
+
+function resetEverything() {
+  let cleared = true;
+  try {
+    localStorage.removeItem(SETUP_KEY);
+    SEMS.forEach(s => localStorage.removeItem(STORAGE_PREFIX + s));
+  } catch {
+    cleared = false;
+  }
+
+  setup = null;
+  SEMS.forEach(s => { grades[s] = {}; });
+  activeSem = 'sem1';
+
+  document.querySelectorAll('.seg-btn').forEach(b => {
+    const on = b.dataset.sem === 'sem1';
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on);
+  });
+  renderTable();
+  updateStats();
+
+  document.getElementById('reset-confirm').close();
+  openSetup(true);
+  if (!cleared) toast('Could not clear browser storage');
 }
 
 let toastTimer;
@@ -434,6 +460,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('save-btn').addEventListener('click', () => {
     toast(persistGrades() ? 'Grades saved' : 'Could not save — browser storage is blocked');
   });
+
+  const resetDialog = document.getElementById('reset-confirm');
+  document.getElementById('reset-btn').addEventListener('click', () => resetDialog.showModal());
+  document.getElementById('reset-cancel').addEventListener('click', () => resetDialog.close());
+  document.getElementById('reset-confirm-btn').addEventListener('click', resetEverything);
 
   const tbody = document.getElementById('grade-body');
   tbody.addEventListener('input', e => { if (e.target.matches('input[data-crit]')) handleInput(e.target); });
